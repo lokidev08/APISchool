@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using APISchool.Data;
+using APISchool;
 
 namespace APISchool.Controllers;
 
@@ -30,8 +31,15 @@ public class SeccionesAlumnosController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<SeccionAlumno>> Post(SeccionAlumno sa)
+    public async Task<ActionResult<SeccionAlumno>> Post(SeccionAlumnoCreateRequest request)
     {
+        var sa = new SeccionAlumno
+        {
+            IdSeccion = request.IdSeccion,
+            IdAlumno = request.IdAlumno,
+            CreatedBy = request.CreatedBy,
+            Status = request.Status
+        };
         _context.SeccionesAlumnos.Add(sa);
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(Get), new { id = sa.Id }, sa);
